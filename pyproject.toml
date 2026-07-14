@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "friday"
+version = "0.1.0"
+description = "FRIDAY — Terminal-native, OS-level AI developer agent powered by Google Antigravity SDK"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Ujjwal", email = "dev@friday.ai" },
+]
+keywords = ["ai", "agent", "developer-tools", "terminal", "antigravity"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+]
+
+dependencies = [
+    "google-antigravity>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+    "groq>=0.9.0",
+    "SpeechRecognition>=3.10.0",
+    "PyAudio>=0.2.13",
+    "pyttsx3>=2.90",
+    "ddgs",
+    "trafilatura",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+friday = "friday.main:cli_entry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["friday"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
